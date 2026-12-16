@@ -11,6 +11,6 @@ namespace Clean_arch_Infrastructure.Persistend.Memory
     public class Context
     {
         public List<Clean_arch.Domain.Products.Product> Products { get; set; }
-        public List<Clean_arch.Domain.Orders.Order> Orders { get; set; } = new List<Clean_arch.Domain.Orders.Order>() { new Clean_arch.Domain.Orders.Order(Guid.NewGuid(), 1, 100) };
+        public List<Clean_arch.Domain.Orders.Order> Orders { get; set; } = new List<Clean_arch.Domain.Orders.Order>() { new Clean_arch.Domain.Orders.Order(100) };
     }
 }

@@ -1,11 +1,14 @@
-using Clean_arch.Application.Order;
 using Clean_arch.Config;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
-ProjectBootStrapper.Init(builder.Services);
+//chatgpt
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+
+ProjectBootStrapper.Init(builder.Services, connectionString);
+//
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

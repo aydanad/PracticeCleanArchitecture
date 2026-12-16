@@ -1,56 +1,45 @@
-﻿using Clean_arch.Domain.Products.Repository;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Clean_arch.Domain.ProductsAgg;
+using Clean_arch.Infrastructure.Persistend.EF;
+using Microsoft.EntityFrameworkCore;
 
 namespace Clean_arch_Infrastructure.Persistend.Memory.Product
 {
     public class ProductRepository : IProductRepository
     {
-        private Context _context;
-        private List<Clean_arch.Domain.Products.Product> _products;
+        private readonly AppDbContext _context;
 
-        public ProductRepository(Context context)
+        public ProductRepository(AppDbContext context)
         {
             _context = context;
         }
-
         public void Add(Clean_arch.Domain.Products.Product product)
         {
-             _context.Products.Add(product);
+            _context.Add(product);
         }
 
-        public Clean_arch.Domain.Products.Product GetById(Guid Id)
+        public async Task<Clean_arch.Domain.Products.Product> GetById(long id)
         {
-            return _context.Products.FirstOrDefault(c => c.Id == Id);
+            return await _context.Products.FirstOrDefaultAsync(f => f.Id == id);
         }
 
-        public List<Clean_arch.Domain.Products.Product> GetLists()
+        public bool IsProductExist(long id)
         {
-            return _context.Products;
-        }
-
-        public bool IsProductExsit(Guid Id)
-        {
-            return _context.Products.Any(h => h.Id == Id);
+            return _context.Products.Any(f => f.Id == id);
         }
 
         public void Remove(Clean_arch.Domain.Products.Product product)
         {
-             _context.Products.Remove(product);
+            _context.Remove(product);
         }
 
-        public void SaveChanges()
+        public async Task Save()
         {
-           //
+            await _context.SaveChangesAsync();
         }
 
         public void Update(Clean_arch.Domain.Products.Product product)
         {
-            Remove(product);
-            Add(product);
+            _context.Update(product);
         }
     }
 }

@@ -8,6 +8,6 @@ namespace Clean_arch.Domain.OrdersAgg.Services
 {
     public interface IOrderDomainService
     {
-        bool IsProductNotExist(Guid productId);
+        bool IsProductNotExist(long productId);
     }
 }

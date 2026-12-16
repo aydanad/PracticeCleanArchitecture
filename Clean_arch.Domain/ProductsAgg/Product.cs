@@ -1,5 +1,6 @@
 ﻿using Clean_arch.Domain.ProductsAgg;
 using Clean_arch.Domain.Shared;
+using Clean_arch.Domain.Shared.Exceptions;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,35 +11,36 @@ namespace Clean_arch.Domain.Products
 {
     public class Product: BaseAggregate
     {
-        public Guid Id { get; private set; }
+        public string Description { get; set; }
         public string Title { get; private set; }
         public Money Price { get; private set; }
-        public  ICollection<ProductImages> Images { get;private set; }
-        public Product(string title, Money price)
+        public  ICollection<ProductImage> Images { get;private set; }
+        public Product(string title, Money price, string description)
         {
             Guard(title);
             Title = title;
             Price = Money.FromToman(price.Value);
-            Id = Guid.NewGuid();
+            Images = new List<ProductImage>();
+            Description = description;
         }
 
-        public void Edit(string title, Money price)
+        public void Edit(string title, Money price, string description)
         {
             Guard(title);
             Title = title;
             Price = price;
+            Description = description;
         }
 
         private void Guard(string title)
         {
-            if (string.IsNullOrWhiteSpace(title))
-                throw new ArgumentNullException("title");
+            NullOrEmptyDominDataEception.CheckString(title, nameof(title));
         }
 
         public void AddImage(string imageName)
         {
 
-            Images.Add(new ProductImages(Id,imageName));
+            Images.Add(new ProductImage(Id,imageName));
         }
         public void RemoveImage(long id)
         {

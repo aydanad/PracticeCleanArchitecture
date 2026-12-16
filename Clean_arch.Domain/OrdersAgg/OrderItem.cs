@@ -9,7 +9,7 @@ namespace Clean_arch.Domain.OrdersAgg
 {
     public class OrderItem:BaseEntity
     {
-        public OrderItem(long orderId, int count, Guid productId, Money price)
+        public OrderItem(long orderId, int count, long productId, Money price)
         {
             OrderId = orderId;
             Count = count;
@@ -20,7 +20,7 @@ namespace Clean_arch.Domain.OrdersAgg
         public long Id { get;private set; }
         public long OrderId { get;protected set; }
         public int Count { get; private set; }
-        public Guid ProductId { get; private set; }
+        public long ProductId { get; private set; }
         public Money Price { get; private set; }
     }
 }

@@ -11,23 +11,24 @@ namespace Clean_arch.Domain.Users
 {
     public class User: BaseAggregate
     {
-        public User(string name, string family, PhoneBook phoneBook,string email)
+        public User(string name, string family, string email, PhoneNumber phoneNumber)
         {
             Name = name;
             Family = family;
-            PhoneBook = phoneBook;
             Email = email;
+            PhoneNumber = phoneNumber;
         }
         public string Name { get; private set; }
         public string Family { get; private set; }
         public string Email { get; private set; }
-        public PhoneBook PhoneBook { get; private set; }
+        public PhoneNumber PhoneNumber { get; private set; }
 
         public static User RegisterUser(string email)
         {
-            var user= new User("", "", null, email);
+            var user= new User("", "", null,new PhoneNumber(email));
             user.AddDomainEvent(new UserRegistered(user.Id, email));
             return user;
+            
         }
     }
 }

@@ -27,7 +27,8 @@ namespace Clean_arch.Domain.Shared
         }
         public static Money operator +(Money firstmoney,Money money2)
         {
-            return new Money(firstmoney.Value+money2.Value);
+            var result = firstmoney.Value + money2.Value;
+            return new Money(result);
         }
         public static Money operator -(Money firstmoney, Money money2)
         {
@@ -40,6 +41,10 @@ namespace Clean_arch.Domain.Shared
         public static bool operator !=(Money firstmoney, Money money2)
         {
             return firstmoney.Value != money2.Value;
+        }
+        public override string ToString()
+        {
+            return Value.ToString("#,0");
         }
     }
 }
